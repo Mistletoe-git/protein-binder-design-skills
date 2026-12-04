@@ -1,0 +1,24 @@
+# Reviewing structural and experimental evidence
+
+One evidence entry should answer one question about an identified pair of constructs. Keep the source locator, sample identity, observation, interpretation and remaining uncertainty together. A structure, a quantitative binding assay and a functional readout for the same target name can describe different physical samples.
+
+## A worked example using Strep-tag II in the biotin-binding pocket
+
+| Question | Source observation | Claim the record supports |
+| --- | --- | --- |
+| Where does the peptide bind? | PDB 1RSU is a 1.70 Å X-ray structure of recombinant core streptavidin bound to Strep-tag II. Schmidt and colleagues identify the binding site as the surface pocket used by biotin. | Use the structure as an experimental reference for an occupied pocket. In the asymmetric unit, author chains B and P identify the protein and peptide. Biological assembly 1 contains four protein subunits and four peptides. [1RSU deposition](https://www.rcsb.org/structure/1RSU) · [Original study](https://doi.org/10.1006/jmbi.1996.0061) |
+| Which part of the deposited peptide appears in the picture? | The full deposited peptide sequence is `SNWSHPQFEK`. The coordinate file resolves `WSHPQFEK` at author positions P:2–9. The peptide has label chain B, while core streptavidin has label chain A. | Record both chain namespaces and preserve the two N-terminal residues in the declared construct sequence. A measured distance requires coordinate-bearing atoms. [Deposited entity sequences](https://www.rcsb.org/fasta/entry/1RSU/display) · [Coordinate file](https://files.rcsb.org/download/1RSU.pdb) |
+| Which measurements belong to this particular construct? | The 1996 study examines both the earlier Strep-tag and Strep-tag II, with different sequences and terminal interactions. It also reports isothermal titration calorimetry. | Before entering an affinity, identify the peptide variant, free or fused format, measured quantity and unit in the original experiment. An association constant in inverse molar units and a dissociation constant in molar units need separate labels. [Schmidt et al., 1996](https://doi.org/10.1006/jmbi.1996.0061) |
+
+The figure shows a bound pose. A side-chain contact visible in that pose has a geometric interpretation. A claim about the effect of mutating that residue requires a comparison of the actual variants and their measured endpoints, including any folding or expression changes that could alter the result. Likewise, two affinity estimates can refer to different peptide termini, fusion formats, protein constructs or assays. Preserve both estimates with their own source locators while those differences are unresolved.
+
+In this package, the example PAE matrix and candidate review bundle use the B/P naming for context. Their values, run roles and example decisions are synthetic. Only the deposited coordinates and the cited primary article supply the experimental evidence in the table.
+
+## Reviewing an existing candidate dossier
+
+- **Protocol independence.** Record which predictor generated a pose, guided a change, screened the entries or ran after selection was frozen. A predictor used to choose entries contributes selection evidence. Repeating it with a new seed measures repeatability. A held-out protocol assesses agreement under different conditions, still subject to any shared architecture, data or templates. If only an in-loop prediction exists, name it and leave independent validation open.
+- **Interface and pose.** For RMSD or DockQ, identify the reference, chain assignment, alignment atoms and interface definition. Agreement with a design model supports consistency with its intended pose. Agreement with an experimental complex tests a different claim. Use a structure-derived contact, an affinity change after mutation, a functional effect and a residue supplied as a model constraint as separate evidence entries.
+- **Matched controls.** Record the purpose and measurement status for each positive, negative or presumed negative control. Compare construct, assay or predictor settings, independent samples, exclusions and detection limit. A weak signal on a poorly expressed control leaves expression and recognition as competing explanations. Retain both the raw observation and that limitation.
+- **Experimental endpoints.** Record yield, sample quality, binding kinetics, equilibrium affinity and function in their own fields. Include units, fit conditions, uncertainty, reference channel and assay geometry when reported. For a no-signal trace, preserve the tested range and detection limit. A structurally plausible complex still needs a measurement for the experimental endpoint in question.
+
+Use separate rows for conflicting reports and mark an unresolved explanation as an interpretation. The record format supports source kinds, evidence kinds, provenance-linked measurements and dated limitations. [Record format](record-format.md)

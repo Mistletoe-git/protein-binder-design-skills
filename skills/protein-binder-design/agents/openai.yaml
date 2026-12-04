@@ -1,0 +1,4 @@
+interface:
+  display_name: "Protein Binder Design"
+  short_description: "Inspect binder structures, sequences and supporting evidence"
+  default_prompt: "Use $protein-binder-design to inspect the bundled streptavidin and Strep-tag II complex and explain which conclusions the coordinates support."

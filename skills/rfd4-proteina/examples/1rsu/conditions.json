@@ -1,0 +1,14 @@
+{
+  "streptag_pose": {
+    "input": "complex.cif",
+    "contig": "B1-123, /0, P1-8",
+    "conditions": {
+      "C_SEQ": {
+        "true": [{"select": "sel('B')"}, {"select": "sel('P')"}]
+      },
+      "C_CRD": {
+        "true": [{"select": "sel('B') and not has_nan_coord()"}]
+      }
+    }
+  }
+}

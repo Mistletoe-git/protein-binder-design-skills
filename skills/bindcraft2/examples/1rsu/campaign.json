@@ -1,0 +1,16 @@
+{
+  "modality": "peptide",
+  "campaign_name": "streptavidin_pocket_example",
+  "project_folder": "runs/streptavidin-pocket",
+  "targets": [
+    {
+      "name": "streptavidin",
+      "target_path": "receptor.pdb",
+      "chains": "B",
+      "hotspots": "B84"
+    }
+  ],
+  "binder_lengths": [12, 12],
+  "number_of_final_designs": 1,
+  "max_trajectories": 1
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Protein Binder Design"
+  short_description: "Evaluate binder design hypotheses and validation evidence"
+  default_prompt: "Use $protein-binder-design to reason from my target and intended effect, explain the evidence for an epitope and its hotspots, and choose tools for the remaining questions."

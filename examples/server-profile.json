@@ -1,0 +1,54 @@
+{
+  "name": "Example Linux GPU server",
+  "notes": "Replace these illustrative Linux paths with paths on your server and keep the tools you have. argv is the command prefix, one token per element. cwd is the launch directory. env supplies runtime settings. files names specific files to inspect with --check-local. Update file paths when you relocate a model.",
+  "tools": {
+    "esmfold2": {
+      "argv": ["/opt/envs/esm/bin/python"],
+      "cwd": "/srv/src/esm",
+      "env": {"ESMFOLD2_MODEL_DIR": "/srv/weights/esmfold2"},
+      "files": {
+        "model_index": "/srv/weights/esmfold2/model.safetensors.index.json",
+        "ccd": "/srv/weights/esmfold2/ccd.pkl"
+      },
+      "notes": "Use the Python environment that imports esm.models.esmfold2. The skill passes the complete local snapshot directory as --model-dir. This example uses a sharded snapshot."
+    },
+    "opendde": {
+      "argv": ["/opt/envs/opendde/bin/python", "/srv/src/OpenDDE/runner/batch_inference.py"],
+      "cwd": "/srv/src/OpenDDE",
+      "env": {"OPENDDE_ROOT_DIR": "/srv/model-data/opendde"},
+      "files": {
+        "entry_script": "/srv/src/OpenDDE/runner/batch_inference.py",
+        "checkpoint": "/srv/model-data/opendde/checkpoint/opendde_v2.pt"
+      },
+      "notes": "Source-checkout launch. The selected Python environment must have OpenDDE and its dependencies available. The data root holds checkpoint/ and common/. For a console installation, replace argv with the single absolute path to bin/opendde and omit entry_script."
+    },
+    "rfdiffusion3": {
+      "argv": ["/opt/envs/foundry/bin/rfd3"],
+      "cwd": "/srv/src/foundry",
+      "env": {"FOUNDRY_CHECKPOINT_DIRS": "/srv/weights/foundry"},
+      "notes": "Installed Foundry console command. Point the search directory to the locally provisioned RFD3 checkpoint."
+    },
+    "rfd4-proteina": {
+      "argv": [
+        "/srv/src/RFD4-Proteina/.venv/bin/rfd4-generate",
+        "hf_ckpt_path=/srv/weights/RFD4-Proteina"
+      ],
+      "cwd": "/srv/src/RFD4-Proteina",
+      "notes": "This checkout has its own virtual environment. The second argument names the local Hugging Face model bundle directory, including the autoencoder."
+    },
+    "bindcraft2": {
+      "argv": ["/srv/src/BindCraft2/.venv/bin/bindcraft"],
+      "cwd": "/srv/src/BindCraft2",
+      "env": {"BINDCRAFT_AF2_PARAMS": "/srv/weights/bindcraft2/alphafold"},
+      "notes": "Use the BindCraft2 executable and the directory directly containing the deployed AlphaFold parameter .npz files."
+    },
+    "pocket-overlap": {
+      "argv": [
+        "/opt/envs/structure-tools/bin/python",
+        "/srv/skills/protein-binder-design/skills/binder-hotspot-selection/scripts/compare_pocket_states.py"
+      ],
+      "cwd": "/srv/skills/protein-binder-design",
+      "notes": "CPU analysis script included with this skill. Its Python needs NumPy. An agent can run this command directly to compare the two deposited pocket states. It uses local coordinates and has no model weights."
+    }
+  }
+}

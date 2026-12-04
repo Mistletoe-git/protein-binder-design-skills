@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "task": {
+    "task_id": "tag-pocket-review",
+    "question": "Which existing records contain an interpretable value, and what evidence supports it?",
+    "target_label": "Core streptavidin (author chain B in 1RSU), synthetic review",
+    "target_construct_id": "core-streptavidin-b-demo",
+    "target_state_id": "pocket-demo"
+  },
+  "candidates": [
+    {"candidate_id": "example-one", "original_name": "Strep-tag II record one (author chain P, illustrative)", "binder_construct_id": "demo-1"},
+    {"candidate_id": "example-two", "original_name": "Strep-tag II record two (author chain P, illustrative)", "binder_construct_id": "demo-2"}
+  ],
+  "runs": [
+    {"run_id": "illustration-1", "role": "fixture", "protocol": "Hand-authored record example", "version": "1", "settings": "No model or assay was run"}
+  ],
+  "evidence": [
+    {
+      "evidence_id": "demo-note",
+      "source": "Repository authors",
+      "locator": "Bundled synthetic review fixture, illustration-1. Only the B/P chain labels follow PDB 1RSU.",
+      "source_kind": "synthetic_fixture",
+      "evidence_kind": "synthetic_example",
+      "claim": "The example contains one invented confidence value and a binding measurement marked as not run.",
+      "limitations": "All review outcomes and numerical values are hand-authored. Neither the 1RSU study nor a model run supplied a value.",
+      "record_date": "2026-01-01"
+    }
+  ],
+  "metric_definitions": [
+    {
+      "metric_id": "demo-confidence",
+      "label": "Illustrative confidence",
+      "category": "prediction_confidence",
+      "unit": "dimensionless",
+      "scale": "0 to 1 in this fixture",
+      "preferred_direction": "none",
+      "implementation": "Hand-authored fixture v1",
+      "scope": "Whole illustrated complex",
+      "selection": "Assumed B/P labels only, no input coordinates or tokens",
+      "pair_order": "Not applicable",
+      "reference": "No reference structure",
+      "aggregation": "Single illustrative value"
+    },
+    {
+      "metric_id": "binding-kd",
+      "label": "Dissociation constant",
+      "category": "experimental_binding",
+      "unit": "nM",
+      "scale": "Concentration",
+      "preferred_direction": "none",
+      "implementation": "No assay in this fixture",
+      "scope": "Construct pair named by the record",
+      "selection": "Whole constructs",
+      "pair_order": "Not applicable",
+      "reference": "No assay record",
+      "aggregation": "None"
+    }
+  ],
+  "measurements": [
+    {"candidate_id": "example-one", "run_id": "illustration-1", "metric_id": "demo-confidence", "status": "reported", "value": 0.40, "evidence_ids": ["demo-note"]},
+    {"candidate_id": "example-one", "run_id": "illustration-1", "metric_id": "binding-kd", "status": "not_run", "value": null, "reason": "No physical binding assay in this example", "evidence_ids": []}
+  ],
+  "decisions": [
+    {"decision_id": "pending-1", "candidate_id": "example-one", "outcome": "deferred", "rationale": "The example has no experimental observations.", "evidence_ids": ["demo-note"], "record_date": "2026-01-01"}
+  ],
+  "experience": []
+}

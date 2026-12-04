@@ -1,0 +1,28 @@
+[
+  {
+    "name": "1rsu_bp",
+    "modelSeeds": [
+      101
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "id": [
+            "B"
+          ],
+          "count": 1,
+          "sequence": "MEAGITGTWYNQLGSTFIVTAGADGALTGTYESAVGNAESRYVLTGRYDSAPATDGSGTALGWTVAWKNNYRNAHSATTWSGQYVGGAEARINTQWLLTSGTTEANAWKSTLVGHDTFTKVKPSAAS"
+        }
+      },
+      {
+        "proteinChain": {
+          "id": [
+            "P"
+          ],
+          "count": 1,
+          "sequence": "SNWSHPQFEK"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+# Native output contract
+
+The pinned Foundry RFD3 writer uses an example prefix, a batch ordinal and `_model_<sample>` for a final sample. It writes a compressed mmCIF and, when metadata is present, a same-stem JSON document. It can write noisy and denoised trajectories alongside the final coordinates. The checker also accepts an already decompressed final `.cif`. Input-file and group names can both contain underscores, so the prefix stays opaque. [RFD3 writer](https://github.com/RosettaCommons/foundry/blob/1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb/models/rfd3/src/rfd3/engine.py) · [Output naming](https://github.com/RosettaCommons/foundry/blob/1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb/models/rfd3/docs/intro_inference_calculations.md)
+
+| Output | Meaning |
+| --- | --- |
+| `raw/` | Exact basenames and bytes of recognized artifacts. Original metadata may contain local checkpoint or input paths. Review raw files before sharing them outside your project. |
+| `samples.tsv` | Per-prefix, batch and sample ordinal; completeness; recorded engine seed, null or absent; explicit source of mapped identifiers. A missing sidecar leaves a coordinate-only sample. A sidecar without coordinates is recorded as incomplete. |
+| `mappings.tsv` | One row per entry in `diffused_index_map`. Each token is looked up against actual coordinate identities. An absent map stays distinct from an empty recorded map. |
+| `metrics.tsv` | One row per recorded native metric key and its original JSON-encoded value. Arrays and objects retain their structure. Missing keys produce no row. |
+| `manifest.json` | Raw file hashes, sizes, parsed CIF atom counts and chains, top-level metric names, lookup details, and the reference input digest. It is written after the other files. The writer-reference revision describes the expected output format. A producer's actual run revision must be obtained from its own provenance. |
+
+**Seed.** The pinned engine writes its configured seed to the top-level JSON field when prediction metadata is requested. An integer there is a reported engine setting. Neither the model index nor the batch ordinal is a sample seed. `null` does not identify a reproducible random stream. Retain any execution-mode information and the upstream CLI or run record together with the archive. [Metadata writer](https://github.com/RosettaCommons/foundry/blob/1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb/models/rfd3/src/rfd3/engine.py)
+
+**Numbering.** The index map relates compact source tokens to output tokens. The checker builds candidate tokens from actual chain and residue IDs, retaining insertion codes and distinct components when deciding ambiguity. It checks both author and label namespaces in mmCIF. A PDB reference supplies author IDs only. A match establishes that a reported identifier exists uniquely in the supplied file. It cannot show the original run used that file without additional run provenance. Inputs with mixed coordinate models, duplicate final coordinate formats or malformed atom tables fail explicitly. The raw JSON remains authoritative for sparse maps and optional metric groups. [Index-map creation](https://github.com/RosettaCommons/foundry/blob/1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb/models/rfd3/src/rfd3/trainer/trainer_utils.py) · [Metric definitions](https://github.com/RosettaCommons/foundry/blob/1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb/models/rfd3/docs/output.md)
+
+In each mapping match, the PDB identity array is ordered as model, author chain, author number, insertion, component, record type and TER-defined segment. The mmCIF array is ordered as model, author chain, author number, author component, insertion, label chain, label number and label component. Unknown or ambiguous tokens remain in the TSV. The parser reports the deposited model number for the final coordinate file separately from the model ordinal in the filename. Trajectories are archived and hashed by their explicit native role. Frames are outside the coordinate inventory. Unrecognized names, links and subdirectories are listed under ignored entries. Select each flat run directory separately.
+
+## Example output
+
+The synthetic pair contains four atom records and two chains, R and T. Its two map entries link the experimental reference residues B84 and P8 to the illustrative output residues R1 and T1. The seed is unspecified.

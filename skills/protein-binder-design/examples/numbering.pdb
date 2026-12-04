@@ -1,0 +1,18 @@
+REMARK   1 SYNTHETIC IDENTIFIER FIXTURE; GEOMETRY HAS NO EXPERIMENTAL MEANING.
+MODEL        1
+ATOM      1  CA  GLY    -1       1.230   3.000   0.000  1.00 15.00           C
+ATOM      2  N   SER     7A      2.460   3.000   0.000  1.00 15.00           N
+ATOM      3  CA ASER     7A      3.690   3.000   0.000  0.60 15.00           C
+ATOM      4  CA BSER     7A      4.920   3.000   0.000  0.40 15.00           C
+ATOM      5  CA  GLY Q   7       6.150   3.000   0.000  1.00 15.00           C
+HETATM    6  O   HOH Q  31       7.380   3.000   0.000  1.00 15.00           O
+ENDMDL
+MODEL        2
+ATOM      1  CA  GLY    -1       1.230   4.000   0.000  1.00 15.00           C
+ATOM      2  N   SER     7A      2.460   4.000   0.000  1.00 15.00           N
+ATOM      3  CA ASER     7A      3.690   4.000   0.000  0.60 15.00           C
+ATOM      4  CA BSER     7A      4.920   4.000   0.000  0.40 15.00           C
+ATOM      5  CA  GLY Q   7       6.150   4.000   0.000  1.00 15.00           C
+HETATM    6  O   HOH Q  31       7.380   4.000   0.000  1.00 15.00           O
+ENDMDL
+END

@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Protein binder review record v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task",
+    "candidates",
+    "runs",
+    "evidence",
+    "metric_definitions",
+    "measurements",
+    "decisions",
+    "experience"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "task": {
+      "$ref": "#/$defs/task"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/run"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "metric_definitions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metric"
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experience"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "question",
+        "target_label",
+        "target_construct_id",
+        "target_state_id"
+      ],
+      "properties": {
+        "task_id": {
+          "$ref": "#/$defs/id"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "target_label": {
+          "$ref": "#/$defs/text"
+        },
+        "target_construct_id": {
+          "$ref": "#/$defs/id"
+        },
+        "target_state_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "original_name",
+        "binder_construct_id"
+      ],
+      "properties": {
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "original_name": {
+          "$ref": "#/$defs/text"
+        },
+        "binder_construct_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "scaffold_family": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "role",
+        "protocol",
+        "version",
+        "settings"
+      ],
+      "properties": {
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "fixture",
+            "screening",
+            "held_out",
+            "optimization_loop",
+            "experimental_assay",
+            "secondary_analysis"
+          ]
+        },
+        "protocol": {
+          "$ref": "#/$defs/text"
+        },
+        "version": {
+          "$ref": "#/$defs/text"
+        },
+        "settings": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "source",
+        "locator",
+        "source_kind",
+        "evidence_kind",
+        "claim",
+        "limitations",
+        "record_date"
+      ],
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/text"
+        },
+        "locator": {
+          "$ref": "#/$defs/text"
+        },
+        "source_kind": {
+          "type": "string",
+          "enum": [
+            "synthetic_fixture",
+            "publication",
+            "computational_record",
+            "experimental_record",
+            "practitioner_note"
+          ]
+        },
+        "evidence_kind": {
+          "type": "string",
+          "enum": [
+            "synthetic_example",
+            "direct_observation",
+            "experimental_interpretation",
+            "computational_inference",
+            "practitioner_heuristic"
+          ]
+        },
+        "claim": {
+          "$ref": "#/$defs/text"
+        },
+        "limitations": {
+          "$ref": "#/$defs/text"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "observation_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "record_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "required": [
+        "metric_id",
+        "label",
+        "category",
+        "unit",
+        "scale",
+        "preferred_direction",
+        "implementation",
+        "scope",
+        "selection",
+        "pair_order",
+        "reference",
+        "aggregation"
+      ],
+      "properties": {
+        "metric_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "prediction_confidence",
+            "pose_agreement",
+            "physical_descriptor",
+            "sequence_descriptor",
+            "experimental_expression",
+            "experimental_binding",
+            "experimental_function"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "scale": {
+          "$ref": "#/$defs/text"
+        },
+        "preferred_direction": {
+          "type": "string",
+          "enum": [
+            "higher",
+            "lower",
+            "none"
+          ]
+        },
+        "implementation": {
+          "$ref": "#/$defs/text"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "selection": {
+          "$ref": "#/$defs/text"
+        },
+        "pair_order": {
+          "$ref": "#/$defs/text"
+        },
+        "reference": {
+          "$ref": "#/$defs/text"
+        },
+        "aggregation": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "run_id",
+        "metric_id",
+        "status",
+        "value",
+        "evidence_ids"
+      ],
+      "properties": {
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "metric_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "missing",
+            "unsupported",
+            "not_run",
+            "failed"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "reported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "decision_id",
+        "candidate_id",
+        "outcome",
+        "rationale",
+        "evidence_ids",
+        "record_date"
+      ],
+      "properties": {
+        "decision_id": {
+          "$ref": "#/$defs/id"
+        },
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "retained",
+            "excluded",
+            "deferred"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "record_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
+    "experience": {
+      "type": "object",
+      "required": [
+        "experience_id",
+        "method",
+        "outcome",
+        "scope",
+        "limitations",
+        "evidence_ids",
+        "observation_date",
+        "record_date"
+      ],
+      "properties": {
+        "experience_id": {
+          "$ref": "#/$defs/id"
+        },
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "method": {
+          "$ref": "#/$defs/text"
+        },
+        "outcome": {
+          "$ref": "#/$defs/text"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "limitations": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "observation_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "record_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

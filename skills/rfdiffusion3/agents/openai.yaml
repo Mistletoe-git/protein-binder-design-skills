@@ -1,0 +1,4 @@
+interface:
+  display_name: "RFdiffusion3"
+  short_description: "Inspect 1RSU modeling inputs and archive native Foundry results"
+  default_prompt: "Use $rfdiffusion3 to explain the 1RSU input constraints and help me read the native output."

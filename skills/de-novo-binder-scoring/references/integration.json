@@ -1,0 +1,68 @@
+{
+  "upstream_repository": "https://github.com/DigBioLab/de_novo_binder_scoring",
+  "source_revision": "3d4fc2710ae23e578190503164777240f99ce976",
+  "files": [
+    {
+      "source": "scripts/ipsae_w_ipae.py",
+      "url": "https://github.com/DigBioLab/de_novo_binder_scoring/blob/3d4fc2710ae23e578190503164777240f99ce976/scripts/ipsae_w_ipae.py",
+      "license": "MIT; see the embedded Roland Dunbrack notice",
+      "relationship": "adapted",
+      "destinations": [
+        "scripts/digbiolab_metrics.py",
+        "scripts/score.py",
+        "references/metrics.md"
+      ],
+      "role": "Protein d0res length scaling, per-residue PAE filtering and directional maxima, LIS and iPAE aggregation"
+    },
+    {
+      "source": "scripts/extract_confidence_metrics.py",
+      "url": "https://github.com/DigBioLab/de_novo_binder_scoring/blob/3d4fc2710ae23e578190503164777240f99ce976/scripts/extract_confidence_metrics.py",
+      "license": "MIT",
+      "relationship": "independent reader",
+      "destinations": [
+        "scripts/score.py"
+      ],
+      "role": "Read recorded AF3 pTM and ipTM for an explicitly paired sample"
+    },
+    {
+      "source": "scripts/merge_csvs.py",
+      "url": "https://github.com/DigBioLab/de_novo_binder_scoring/blob/3d4fc2710ae23e578190503164777240f99ce976/scripts/merge_csvs.py",
+      "license": "MIT",
+      "relationship": "independent implementation",
+      "destinations": [
+        "scripts/score.py"
+      ],
+      "role": "Join comparable observations; unique compound key, exact key-set agreement and new-file output"
+    },
+    {
+      "source": "scripts/rmsd.py",
+      "url": "https://github.com/DigBioLab/de_novo_binder_scoring/blob/3d4fc2710ae23e578190503164777240f99ce976/scripts/rmsd.py",
+      "license": "MIT",
+      "relationship": "method reference",
+      "destinations": [
+        "scripts/compare_poses.py",
+        "scripts/score.py"
+      ],
+      "role": "Independent receptor-fit C-alpha RMSD; upstream PyRosetta atom/selection semantics differ"
+    },
+    {
+      "source": "LICENSE",
+      "url": "https://github.com/DigBioLab/de_novo_binder_scoring/blob/3d4fc2710ae23e578190503164777240f99ce976/LICENSE",
+      "license": "MIT",
+      "relationship": "verbatim",
+      "destinations": [
+        "third_party/DigBioLab-LICENSE.txt"
+      ],
+      "role": "Original Digital Biotechnology Lab MIT license"
+    }
+  ],
+  "external_artifacts": [
+    {
+      "source": "https://files.rcsb.org/download/1RSU.pdb",
+      "sha256": "929e5249829134d8ef8488b1a8cb2efa0b8a5210ef19b4e558ce61557d7a0e5e",
+      "destination": "examples/1rsu.pdb",
+      "relationship": "deposited experimental coordinates",
+      "license": "CC0-1.0"
+    }
+  ]
+}

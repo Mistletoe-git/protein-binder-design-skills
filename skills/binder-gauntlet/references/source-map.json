@@ -1,0 +1,94 @@
+{
+  "repository": "https://github.com/anthropics/life-sciences",
+  "revision": "b39023a486b5b8ae97a5aa4cc2913dd6d5a3951c",
+  "upstream_directory": "binder-gauntlet",
+  "upstream_license": "Apache-2.0",
+  "entries": [
+    {
+      "path": "LICENSE.txt",
+      "git_blob": "d2a37d333ee9d953c01789e0932b16181b4b8b4b",
+      "disposition": "verbatim",
+      "included_files": [
+        "third_party/binder-gauntlet-LICENSE.txt"
+      ]
+    },
+    {
+      "path": "README.md",
+      "disposition": "adapted",
+      "included_files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "path": "SKILL.md",
+      "disposition": "adapted",
+      "included_files": [
+        "SKILL.md",
+        "references/review-rubric.md"
+      ]
+    },
+    {
+      "path": "backtests.md",
+      "disposition": "adapted",
+      "included_files": [
+        "references/review-rubric.md",
+        "scripts/review_panel.py"
+      ]
+    },
+    {
+      "path": "references/developability-checks.md",
+      "disposition": "adapted",
+      "included_files": [
+        "references/review-rubric.md",
+        "scripts/sequence_profile.py"
+      ]
+    },
+    {
+      "path": "references/dossier-template.md",
+      "git_blob": "81cb7e9738daa24c9e16aa8f8cf28de0d1a7ade2",
+      "disposition": "verbatim",
+      "included_files": [
+        "references/upstream/dossier-template.md"
+      ]
+    },
+    {
+      "path": "references/honest-limits.md",
+      "git_blob": "7bc5672e18c44db6dbc66d45dc3f27773f7c3768",
+      "disposition": "verbatim",
+      "included_files": [
+        "references/upstream/honest-limits.md"
+      ]
+    },
+    {
+      "path": "references/thresholds.md",
+      "disposition": "adapted",
+      "included_files": [
+        "references/review-rubric.md",
+        "references/panel-format.md"
+      ]
+    },
+    {
+      "path": "rubric.md",
+      "disposition": "adapted",
+      "included_files": [
+        "references/review-rubric.md"
+      ]
+    },
+    {
+      "path": "scripts/sequence_profile.py",
+      "disposition": "modified",
+      "included_files": [
+        "scripts/sequence_profile.py"
+      ]
+    },
+    {
+      "path": "steps.md",
+      "disposition": "adapted",
+      "included_files": [
+        "SKILL.md",
+        "references/review-rubric.md",
+        "scripts/review_panel.py"
+      ]
+    }
+  ]
+}

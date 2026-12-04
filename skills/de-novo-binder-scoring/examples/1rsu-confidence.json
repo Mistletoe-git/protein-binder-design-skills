@@ -1,0 +1,11 @@
+{
+  "example_note": "Entirely synthetic five-token matrix. B and P reuse the author labels for core streptavidin and Strep-tag II in 1RSU; X is a test-only label. Token counts and values were invented to test the parser. No prediction was run and no values were obtained from the structure or paper.",
+  "token_chain_ids": ["B", "P", "X", "B", "P"],
+  "pae": [
+    [0.0, 1.0, 7.5, 0.5, 3.0],
+    [6.0, 0.0, 4.5, 10.0, 1.5],
+    [4.5, 8.5, 0.0, 5.5, 9.5],
+    [0.5, 5.0, 8.0, 0.0, 9.0],
+    [8.0, 1.5, 3.5, 12.0, 0.0]
+  ]
+}

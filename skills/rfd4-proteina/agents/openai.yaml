@@ -1,0 +1,4 @@
+interface:
+  display_name: "RFD4-Proteina"
+  short_description: "Interpret 1RSU condition specs and import generated mmCIF results"
+  default_prompt: "Use $rfd4-proteina to inspect the 1RSU condition specification and interpret native coordinate results."

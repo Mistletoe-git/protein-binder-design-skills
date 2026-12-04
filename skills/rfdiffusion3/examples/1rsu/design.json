@@ -1,0 +1,8 @@
+{
+  "streptag_pose": {
+    "input": "complex.pdb",
+    "contig": "B1-123,/0,P1-8",
+    "select_fixed_atoms": "B1-123",
+    "select_unfixed_sequence": false
+  }
+}

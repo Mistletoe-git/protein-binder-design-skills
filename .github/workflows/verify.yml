@@ -1,0 +1,24 @@
+name: Verify skills
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline-analysis:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install "biopython>=1.84" numpy pytest gemmi==0.7.5 zstandard
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pytest -q skills/protein-binder-design/binder-hotspot-selection/tests
+      - run: python tools/install_skill.py --agent claude-code --project "$RUNNER_TEMP/portable example"
+      - run: |
+          cd "$RUNNER_TEMP/portable example/.claude/skills/protein-binder-design"
+          python scripts/review_pocket.py --geometry --out "$RUNNER_TEMP/pocket-review"
+          python scripts/write_server_task.py --profile examples/server-profile.json --task structure-prediction --tool opendde --demo-1rsu --skill-root /srv/skills/protein-binder-design --run-dir /scratch/jobs/pocket-fold --out "$RUNNER_TEMP/pocket-job"
+          bash -n "$RUNNER_TEMP/pocket-job/run.sh"

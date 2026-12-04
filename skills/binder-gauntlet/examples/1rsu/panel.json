@@ -1,0 +1,129 @@
+{
+  "case_id": "1RSU",
+  "title": "Strep-tag II in the streptavidin pocket — review panel",
+  "members": [
+    {
+      "id": "tag-review",
+      "role": "candidate",
+      "sequence": "SNWSHPQFEK",
+      "source": "Teaching record for the complete deposited sequence of chain P in 1RSU. Its model scores are synthetic."
+    },
+    {
+      "id": "tag-reference",
+      "role": "positive_control",
+      "sequence": "SNWSHPQFEK",
+      "source": "1RSU chain P in the experimental complex. Shares its sequence with tag-review; serves as a pose reference."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "initial-screen",
+      "stage": "selection",
+      "family": "demo-fold",
+      "settings": "Synthetic prior screening record, used before review."
+    },
+    {
+      "id": "pose-review",
+      "stage": "held_out",
+      "family": "demo-fold",
+      "settings": "Two synthetic samples. Shares a method family with the initial screen."
+    },
+    {
+      "id": "matrix-review",
+      "stage": "held_out",
+      "family": "unknown",
+      "settings": "Optional model matrix import. Replace the unknown family and settings with the actual predictor and revision before evaluating independent evidence."
+    },
+    {
+      "id": "crystal",
+      "stage": "reference",
+      "family": "xray",
+      "settings": "1RSU, deposited author chains B and P, model 1, 5 angstrom heavy-atom cutoff."
+    }
+  ],
+  "observations": [
+    {
+      "member": "tag-review",
+      "protocol": "initial-screen",
+      "sample": "fixture-0",
+      "metric": "confidence",
+      "unit": "fraction",
+      "value": 0.88,
+      "evidence": "synthetic",
+      "source": "Handwritten 1RSU teaching fixture."
+    },
+    {
+      "member": "tag-review",
+      "protocol": "pose-review",
+      "sample": "fixture-1",
+      "metric": "peptide_rmsd",
+      "unit": "A",
+      "value": 1.2,
+      "evidence": "synthetic",
+      "source": "Handwritten 1RSU teaching fixture.",
+      "claim": "pocket_pose",
+      "interpretation": "supports",
+      "reason": "The fictional reviewer recorded pose agreement for this sample."
+    },
+    {
+      "member": "tag-review",
+      "protocol": "pose-review",
+      "sample": "fixture-2",
+      "metric": "peptide_rmsd",
+      "unit": "A",
+      "value": 6.1,
+      "evidence": "synthetic",
+      "source": "Handwritten 1RSU teaching fixture.",
+      "claim": "pocket_pose",
+      "interpretation": "conflicts",
+      "reason": "The fictional reviewer recorded a different pose for this sample."
+    },
+    {
+      "member": "tag-reference",
+      "protocol": "pose-review",
+      "sample": "fixture-control",
+      "metric": "peptide_rmsd",
+      "unit": "A",
+      "value": 1.4,
+      "evidence": "synthetic",
+      "source": "Handwritten repeat of the reference sequence for table-format demonstration."
+    }
+  ],
+  "score_token_chains": [
+    "B",
+    "P"
+  ],
+  "score_samples": {
+    "demo": "tag-review"
+  },
+  "coordinate_reference": {
+    "sha256": "929e5249829134d8ef8488b1a8cb2efa0b8a5210ef19b4e558ce61557d7a0e5e",
+    "member": "tag-reference",
+    "protocol": "crystal",
+    "model": 1,
+    "author_chains": [
+      "B",
+      "P"
+    ],
+    "cutoff_A": 5
+  },
+  "pose_samples": {
+    "identity": {
+      "member": "tag-reference",
+      "protocol": "crystal",
+      "evidence": "deposited",
+      "mobile_sha256": "929e5249829134d8ef8488b1a8cb2efa0b8a5210ef19b4e558ce61557d7a0e5e",
+      "mobile_model": 1,
+      "mobile_chains": ["B", "P"]
+    }
+  },
+  "review_notes": {
+    "Function": "Schmidt et al. describe Strep-tag II in the streptavidin pocket. The example contains no new functional assay.",
+    "Specificity": "No matched off-target or negative-control measurement is available in this panel.",
+    "Robustness": "The two pose values are synthetic. Real replicate coordinate sets and their receptor-frame atom mappings would support a pose comparison.",
+    "Native context": "The deposited chain P contains ten residues. Only WSHPQFEK has observed coordinates. The sequence descriptors use all ten residues.",
+    "Developability": "The example has no measured solubility, expression, aggregation or stability results.",
+    "Interface": "The optional contacts input measures distances and counts in the deposited pose. Report its chains, cutoff and model.",
+    "Disposition": "Keep the experimental pose as an illustration of the pocket. Defer judgment about any reviewed model until actual outputs and matched controls are supplied."
+  }
+}
