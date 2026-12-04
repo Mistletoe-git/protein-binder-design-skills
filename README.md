@@ -62,13 +62,12 @@ The installer prints the path to **one directory**, `protein-binder-design/`. Th
 
 When you want scripts, describe your tools and paths in the same conversation. You can also give the agent an existing profile or ask it to check the relevant paths on a connected server. In this example, author chain B is streptavidin and chain P is the tag. [1RSU structure and chain identities](https://www.rcsb.org/structure/1RSU)
 
-> I want to test short peptides for the Strep-tag II pocket in 1RSU. We have BindCraft2 for generation and OpenDDE for a second prediction. Use the server paths I gave you earlier, or read my `server-profile.json` if I've saved one. Write two editable scripts in my project and tell me how to run them in order.
+I want to design new short peptides for streptavidin. Use the bound Strep-tag II in PDB 1RSU as the experimental reference for the pocket I want to target. Help me write two editable scripts using the server paths I provided or saved in `server-profile.json`, and show me how to run them in order.
 >
-> 1. **Generate.** Write `generation/run.sh` using my executable, working directory and weight settings. If BindCraft2 is available, start from the bundled streptavidin pocket design example. Have the script write `candidates.tsv` with each retained peptide's original ID, actual sequence, structure path and source run. If the run retains zero candidates, report that outcome.
-> 2. **Screen.** Write `screening/run.sh` to read that table. For every candidate, build a predictor input from its exported sequence and the same streptavidin construct. Use a deployed predictor such as ESMFold2 or OpenDDE, and record whether its model family was already used during selection. Align the predicted complexes on streptavidin, check where each peptide contacts the pocket, and flag conflicting poses, duplicate sequences and missing results. Keep Strep-tag II as a separate control.
-> 3. **Prepare the experimental handoff.** Have the screening script write a shortlist and `validation.md`. For each candidate, give a reason to advance or hold it, cite the supporting result, and list the most important missing check. Tell me which checks I can complete before ordering and which questions require a measurement.
->
-> If only predictors are available, write the screening script for an existing candidate table and tell me which generator entry or candidate files you need. If I have generated structures but lack a second predictor, review the available structures and flag the missing independent prediction.
+> 1. **Generate new candidates with BindCraft2.** Write `generation/run.sh` using the bundled streptavidin pocket example and my server settings. Export the ID, sequence, structure path and source run of each retained design to `candidates.tsv`. If no designs are retained, report that outcome.
+> 2. **Screen those candidates with OpenDDE.** Write `screening/run.sh` to read `candidates.tsv` and predict a complex for each new peptide sequence paired with streptavidin. Align each prediction to 1RSU on streptavidin and report whether the peptide occupies the pocket marked by the tag. Flag conflicting poses, duplicate sequences and missing predictions. Write a shortlist and `validation.md` explaining which candidates to take forward and which binding claims still need experimental measurements.
+
+If you already have candidate sequences, start with the screening script and your own candidate table. If only the generator's structures are available, review those poses and record the missing second prediction. When comparing predictors, note whether the same model family helped select the candidates.
 
 ### Before wet-lab work
 
